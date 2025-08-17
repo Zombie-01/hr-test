@@ -56,6 +56,7 @@ export const DashboardPage: React.FC = () => {
 
     fetchStats();
   }, []);
+  console.log(stats);
 
   const handleModuleSelect = useCallback((module: ModuleKey) => {
     setActiveModule(module);

@@ -170,8 +170,7 @@ export const GapAnalysisTab: React.FC = () => {
         <select
           className="inline-flex items-center bg-white border border-gray-200 px-3 py-1 rounded text-lg font-semibold text-gray-900"
           value={selectedDropdown}
-          onChange={handleDropdownChange}
-        >
+          onChange={handleDropdownChange}>
           {dropdownOptions.map((opt) => (
             <option key={opt.id} value={opt.id}>
               + ≡ {opt.label}
@@ -217,7 +216,7 @@ export const GapAnalysisTab: React.FC = () => {
             </tr>
           </thead>
           <tbody>
-            {data.map((item, idx) => (
+            {data.map((item: any, idx: number) => (
               <React.Fragment key={item.id}>
                 <tr
                   className={`border-b border-gray-100 hover:bg-gray-50 ${

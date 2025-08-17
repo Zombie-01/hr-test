@@ -9,8 +9,6 @@ export const VideoPlayer: React.FC<VideoPlayerModalProps> = ({
   title = "Зөвлөмж",
 }) => {
   const [isPlaying, setIsPlaying] = React.useState(false);
-  const [currentTime, setCurrentTime] = React.useState(0);
-  const [duration, setDuration] = React.useState(100);
 
   return (
     <div className="relative bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-hidden">
@@ -49,7 +47,7 @@ export const VideoPlayer: React.FC<VideoPlayerModalProps> = ({
             <div className="w-full bg-white bg-opacity-30 rounded-full h-1">
               <div
                 className="bg-white h-1 rounded-full transition-all duration-300"
-                style={{ width: `${(currentTime / duration) * 100}%` }}
+                style={{ width: `${0.5 * 100}%` }}
               />
             </div>
           </div>

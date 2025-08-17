@@ -1,9 +1,11 @@
 import React from "react";
 
+type ModuleColor = "blue" | "cyan" | "yellow";
+
 interface ModuleCardProps {
   title: string;
   icon: string;
-  color: string;
+  color: ModuleColor;
   onClick: () => void;
 }
 
