@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Download, FileText } from "lucide-react";
 import { Button } from "../../ui/Button";
+import { Dropdown } from "../../ui/dropdown";
 
 // Example dropdown data and table data for each dropdown value
 const dropdownOptions = [
@@ -126,14 +127,6 @@ export const GapAnalysisTab: React.FC = () => {
   const [data, setData] = useState(dataMap[selectedDropdown]);
   const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
-  // When dropdown changes, update table data
-  const handleDropdownChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const value = e.target.value;
-    setSelectedDropdown(value);
-    setData(dataMap[value].map((row) => ({ ...row })));
-    setExpandedRows(new Set());
-  };
-
   const handleInputChange = (idx: number, key: string, value: string) => {
     setData((prev) =>
       prev.map((row, i) => (i === idx ? { ...row, [key]: value } : row))
@@ -166,51 +159,41 @@ export const GapAnalysisTab: React.FC = () => {
         </div>
       </div>
       {/* Dropdown and navigation */}
-      <div className="flex items-center gap-2 mb-2">
-        <select
-          className="inline-flex items-center bg-white border border-gray-200 px-3 py-1 rounded text-lg font-semibold text-gray-900"
-          value={selectedDropdown}
-          onChange={handleDropdownChange}>
-          {dropdownOptions.map((opt) => (
-            <option key={opt.id} value={opt.id}>
-              + ≡ {opt.label}
-            </option>
-          ))}
-        </select>
-        <Button variant="outline">
-          <span className="text-yellow-600">↑</span>
-        </Button>
-        <Button variant="outline">
-          <span className="text-yellow-600">→</span>
-        </Button>
-      </div>
+      <Dropdown
+        items={dropdownOptions}
+        selectedId={selectedDropdown}
+        onSelect={(id) => setSelectedDropdown(id)}
+        placeholder="Choose section"
+      />
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left py-2 px-2 font-semibold text-gray-900 w-8">
+        <table
+          className="w-full border-separate rounded-t-[17px] overflow-hidden"
+          style={{ borderSpacing: 0 }}>
+          <thead className="bg-[#E4E9F2]  h-[46px]">
+            <tr>
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-8">
                 №
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900 w-12">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-12">
                 Бүлэг
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900 w-16">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-16">
                 Дэд
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Хэмжих үзүүлэлтүүд
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900 w-32">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-32">
                 Тохирол
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Нотолгоо баримтжуулалт
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Нэмэлт мэдээлэл
               </th>
-              <th className="text-left py-2 px-2 font-semibold text-gray-900 w-24">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-24">
                 Зөвлөмж
               </th>
             </tr>
@@ -218,20 +201,17 @@ export const GapAnalysisTab: React.FC = () => {
           <tbody>
             {data.map((item: any, idx: number) => (
               <React.Fragment key={item.id}>
-                <tr
-                  className={`border-b border-gray-100 hover:bg-gray-50 ${
-                    idx % 2 === 0 ? "bg-white" : "bg-gray-25"
-                  }`}>
-                  <td className="py-2 px-2 text-gray-900 font-medium">
+                <tr className={idx % 2 === 0 ? "bg-white" : "bg-[#F8F8F8]"}>
+                  <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                     {item.id}
                   </td>
-                  <td className="py-2 px-2 text-gray-900 font-medium">
+                  <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                     {item.section}
                   </td>
-                  <td className="py-2 px-2 text-gray-900 font-medium">
+                  <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                     {item.subsection}
                   </td>
-                  <td className="py-2 px-2">
+                  <td className="py-4 px-2 text-[#3F3F3F] align-top">
                     <div className="flex items-center">
                       <button
                         onClick={() => toggleRow(idx)}
@@ -266,10 +246,10 @@ export const GapAnalysisTab: React.FC = () => {
                           </svg>
                         )}
                       </button>
-                      <span className="text-gray-900">{item.requirement}</span>
+                      <span className="text-[#3F3F3F]">{item.requirement}</span>
                     </div>
                   </td>
-                  <td className="py-2 px-2">
+                  <td className="py-4 px-2 text-[#3F3F3F] align-top">
                     <select
                       className="w-full px-2 py-1 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                       value={item.level}
@@ -282,7 +262,7 @@ export const GapAnalysisTab: React.FC = () => {
                       <option>Хангаагүй</option>
                     </select>
                   </td>
-                  <td className="py-2 px-2">
+                  <td className="py-4 px-2 text-[#3F3F3F] align-top">
                     <input
                       className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
                       value={item.currentState}
@@ -291,7 +271,7 @@ export const GapAnalysisTab: React.FC = () => {
                       }
                     />
                   </td>
-                  <td className="py-2 px-2">
+                  <td className="py-4 px-2 text-[#3F3F3F] align-top">
                     <input
                       className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
                       value={item.evidence}
@@ -300,7 +280,7 @@ export const GapAnalysisTab: React.FC = () => {
                       }
                     />
                   </td>
-                  <td className="py-2 px-2">
+                  <td className="py-4 px-2 text-[#3F3F3F] align-top">
                     <input
                       className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
                       value={item.recommendation}
@@ -311,7 +291,7 @@ export const GapAnalysisTab: React.FC = () => {
                   </td>
                 </tr>
                 {expandedRows.has(idx) && (
-                  <tr className="bg-blue-50 border-b border-gray-100">
+                  <tr className="bg-blue-50">
                     <td colSpan={8} className="py-3 px-4">
                       <div className="text-sm text-gray-700 leading-relaxed whitespace-pre-line">
                         {item.details}

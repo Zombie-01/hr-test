@@ -61,70 +61,77 @@ export const TerminologyTab: React.FC = () => {
   );
 
   return (
-    <div>
-      <div className="w-full flex flex-col items-center justify-center">
-        <div className="mb-6 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Нэр томьёогоор хайх
-          </h2>
-          <p className="text-gray-600">
-            ISO стандартын нэр томьёо болон тодорхойлолтуудыг хайна уу
-          </p>
+    <div className="w-full flex flex-col items-center justify-center">
+      <div className="mb-6 text-center">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          Нэр томьёогоор хайх
+        </h2>
+        <p className="text-gray-600">
+          ISO стандартын нэр томьёо болон тодорхойлолтуудыг хайна уу
+        </p>
+      </div>
+      {/* Search bar */}
+      <div className="mb-8">
+        <Input
+          type="text"
+          placeholder="Хайх"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          icon={<Search className="w-4 h-4" />}
+          className="max-w-md"
+        />
+      </div>
+      {/* Main white rectangle */}
+      <div className="w-full rounded-t-[17px] bg-white shadow flex flex-col">
+        {/* Header bar */}
+        <div className="bg-[#E4E9F2] rounded-t-[17px] h-[46px] flex items-center px-12">
+          <span
+            className="text-[#3F3F3F] font-semibold text-[15px] leading-[18px] mr-16"
+            style={{ minWidth: 88 }}>
+            Нэр томьёо
+          </span>
+          <span
+            className="text-[#3F3F3F] font-semibold text-[15px] leading-[18px] ml-auto"
+            style={{ minWidth: 72 }}>
+            Тайлбар
+          </span>
         </div>
         {/* Search bar */}
-        <div className="mb-8">
-          <Input
-            type="text"
-            placeholder="Хайх"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            icon={<Search className="w-4 h-4" />}
-            className="max-w-md"
-          />
+
+        {/* Table rows */}
+        <div className="overflow-y-auto" style={{ maxHeight: 650 }}>
+          <table className="w-full">
+            <tbody>
+              {filteredStandards.map((standard, index) => (
+                <tr
+                  key={standard.id}
+                  className={index % 2 === 0 ? "bg-[#F8F8F8]" : "bg-white"}
+                  style={{ height: index === 0 ? 95 : index === 4 ? 111 : 85 }}>
+                  <td className="pl-12 pr-4 py-6 align-top font-arial text-[#3F3F3F] text-[15px] leading-[95%] w-[40px]">
+                    {standard.id}
+                  </td>
+                  <td className="pr-4 py-6 align-top font-arial text-[#3F3F3F] text-[15px] leading-[17px] w-[220px]">
+                    {standard.title}
+                  </td>
+                  <td className="py-6 align-top font-arial text-[#3F3F3F] text-[15px] leading-[17px] w-[822px]">
+                    {standard.description}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {filteredStandards.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-gray-500">
+                Таны хайлтанд тохирох үр дүн олдсонгүй.
+              </p>
+            </div>
+          )}
         </div>
+        {/* Bottom rectangles for visual sections */}
+        <div className="w-full h-[61px] bg-[#F8F8F8]" />
+        <div className="w-full h-[111px] bg-[#F8F8F8] rounded-b-[0px]" />
       </div>
-      {/* Standards table */}
-      <div className="overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-gray-200">
-              <th className="text-left py-4 px-2 font-semibold text-gray-900 w-20">
-                №
-              </th>
-              <th className="text-left py-4 px-2 font-semibold text-gray-900">
-                Нэр томьёо
-              </th>
-              <th className="text-left py-4 px-2 font-semibold text-gray-900">
-                Тайлбар
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredStandards.map((standard, index) => (
-              <tr
-                key={standard.id}
-                className={index % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                <td className="py-4 px-2 font-medium text-gray-900 align-top">
-                  {standard.id}
-                </td>
-                <td className="py-4 px-2 font-medium text-gray-900 align-top">
-                  {standard.title}
-                </td>
-                <td className="py-4 px-2 text-gray-700 leading-relaxed">
-                  {standard.description}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {filteredStandards.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-gray-500">
-            Таны хайлтанд тохирох үр дүн олдсонгүй.
-          </p>
-        </div>
-      )}
     </div>
   );
 };

@@ -67,9 +67,9 @@ export const ISOStandardTab: React.FC = () => {
   const data = dataMap[selectedSidebar] || dataMap[sidebarData[0].id];
 
   return (
-    <div className="flex flex-col items-start py-8 px-4">
-      {/* Custom Dropdown */}
-      <div className="relative w-32 mb-8" ref={dropdownRef}>
+    <div className="flex flex-col items-center py-10 bg-[#F8F8F8] min-h-screen">
+      {/* Dropdown */}
+      <div className="relative w-32 mb-8 mt-6 ml-8" ref={dropdownRef}>
         <button
           className="flex items-center w-full px-2 py-1 bg-transparent text-gray-900 font-semibold text-lg focus:outline-none"
           onClick={() => setOpen((v) => !v)}>
@@ -115,19 +115,22 @@ export const ISOStandardTab: React.FC = () => {
           </div>
         )}
       </div>
+      {/* Header bar */}
 
       {/* Table */}
-      <div className="overflow-x-auto w-full">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-gray-200 bg-gray-100">
-              <th className="text-left py-3 px-2 font-semibold text-gray-900 w-32">
+      <div className="overflow-x-auto w-full px-8 pb-8">
+        <table
+          className="w-full border-separate rounded-t-[17px] overflow-hidden"
+          style={{ borderSpacing: 0 }}>
+          <thead className="bg-[#E4E9F2]  h-[46px]">
+            <tr className="">
+              <th className=" pl-10 text-left py-4 px-2 font-semibold text-[#3F3F3F] w-32">
                 №
               </th>
-              <th className="text-left py-3 px-2 font-semibold text-gray-900 w-64">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-64">
                 Бүлгийн нэр
               </th>
-              <th className="text-left py-3 px-2 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Стандартын тайлбар
               </th>
             </tr>
@@ -136,14 +139,14 @@ export const ISOStandardTab: React.FC = () => {
             {data.map((standard, index) => (
               <tr
                 key={standard.id}
-                className={index % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                <td className="py-3 px-2 font-medium text-gray-900 align-top">
+                className={index % 2 === 0 ? "bg-white" : "bg-[#F8F8F8]"}>
+                <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                   {standard.id}
                 </td>
-                <td className="py-3 px-2 font-medium text-gray-900 align-top">
+                <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                   {standard.title}
                 </td>
-                <td className="py-3 px-2 text-gray-700 leading-relaxed">
+                <td className="py-4 px-2 text-[#3F3F3F] leading-relaxed">
                   {standard.description}
                 </td>
               </tr>

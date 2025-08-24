@@ -68,9 +68,9 @@ export const DashboardPage: React.FC = () => {
 
   if (activeModule) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#F4F9FD]">
         <DashboardHeader onBack={handleBack} />
-        <div className="flex w-full gap-4">
+        <div className="flex w-full gap-4 ">
           <Sidebar
             activeTab={activeModule}
             setActiveTab={(tab) => setActiveModule(tab as ModuleKey)}
@@ -82,20 +82,51 @@ export const DashboardPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#F4F9FD] ">
       <DashboardHeader />
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Page Title */}
-        <div className="text-center mb-16 py-10 md:py-20">
-          <h1 className=" text-4xl md:text-[86px] text-[#3F3F3F] mb-4 md:mb-10">
+      {/* Hero Section */}
+      <div className="w-full bg-white" style={{ minHeight: 386 }}>
+        <div className="max-w-7xl mx-auto flex flex-col items-center justify-center pt-16 pb-8">
+          <h1
+            className="text-center"
+            style={{
+              fontFamily: "'Tinos', serif",
+              fontWeight: 400,
+              fontSize: 86.74,
+              lineHeight: "100px",
+              color: "#3F3F3F",
+              marginBottom: 24,
+            }}>
             Дижитал Хүний Нөөц
           </h1>
-          <p className="text-lg text-gray-600">Чанар, үр дүн бүхий байдлаар</p>
+          <p
+            className="text-center"
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontWeight: 600,
+              fontSize: 16,
+              lineHeight: "19px",
+              color: "#3F3F3F",
+              marginBottom: 0,
+            }}>
+            Чанар, үр дүн бидний бахархал
+          </p>
         </div>
-        {/* Module Section */}
+      </div>
+      {/* Module Section */}
+      <main className="max-w-7xl mx-auto px-4 my-10 sm:px-6 lg:px-8 py-0">
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">Модуль</h2>
+          <h2
+            className="mb-8"
+            style={{
+              fontFamily: "'Tinos', serif",
+              fontWeight: 400,
+              fontSize: 48,
+              lineHeight: "55px",
+              color: "#3F3F3F",
+            }}>
+            Модуль
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {Object.entries(modules).map(([key, mod]) => (
               <ModuleCard

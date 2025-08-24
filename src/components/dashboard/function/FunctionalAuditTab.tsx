@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Download, FileText } from "lucide-react";
 import { Button } from "../../ui/Button";
+import { Dropdown } from "../../ui/dropdown";
 
 const sidebarOptions = [
   "1. Бодлого, төлөвлөлт",
@@ -107,57 +108,38 @@ export const FunctionalAuditTab: React.FC = () => {
     }));
   };
 
-  const getRowClass = (index: number) => {
-    if (index === 10) return "bg-blue-100";
-    return index % 2 === 0 ? "bg-white" : "bg-gray-50";
-  };
-
   return (
     <div>
       {/* Top controls */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="w-64 bg-gray-50  border-gray-200 p-4">
-          <select
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-900 font-semibold focus:outline-none"
-            value={selectedSidebar}
-            onChange={(e) => setSelectedSidebar(Number(e.target.value))}>
-            {sidebarOptions.map((option, idx) => (
-              <option key={option} value={idx}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline">
-            <FileText className="w-5 h-5" />
-          </Button>
-          <Button variant="outline">
-            <Download className="w-5 h-5" />
-          </Button>
-          <Button variant="primary" className="ml-2">
-            Хадгалах
-          </Button>
-        </div>
-      </div>
+      <Dropdown
+        items={sidebarOptions.map((option, index) => ({
+          id: index,
+          label: option,
+        }))}
+        selectedId={selectedSidebar}
+        onSelect={(id) => setSelectedSidebar(id)}
+        placeholder="Choose section"
+      />
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left py-4 px-3 font-semibold text-gray-900 w-12">
+        <table
+          className="w-full bg-[#E4E9F2] rounded-t-[17px] border-separate"
+          style={{ borderSpacing: 0 }}>
+          <thead className=" h-[46px]">
+            <tr>
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-12">
                 №
               </th>
-              <th className="text-left py-4 px-3 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Хэмжих үзүүлэлтүүд
               </th>
-              <th className="text-left py-4 px-3 font-semibold text-gray-900 w-32">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-32">
                 Үнэлгээ
               </th>
-              <th className="text-left py-4 px-3 font-semibold text-gray-900">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F]">
                 Нотолгоо баримтжуулалт
               </th>
-              <th className="text-left py-4 px-3 font-semibold text-gray-900 w-24">
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-24">
                 Зөвлөмж
               </th>
             </tr>
@@ -166,12 +148,14 @@ export const FunctionalAuditTab: React.FC = () => {
             {auditQuestions.map((question, index) => (
               <tr
                 key={question.id}
-                className={`border-b border-gray-100 ${getRowClass(index)}`}>
-                <td className="py-4 px-3 text-gray-900 font-medium">
+                className={index % 2 === 0 ? "bg-white" : "bg-[#F8F8F8]"}>
+                <td className="py-4 px-2 font-medium text-[#3F3F3F] align-top">
                   {question.id}
                 </td>
-                <td className="py-4 px-3 text-gray-900">{question.question}</td>
-                <td className="py-4 px-3">
+                <td className="py-4 px-2 text-[#3F3F3F] align-top">
+                  {question.question}
+                </td>
+                <td className="py-4 px-2 align-top">
                   <select
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                     value={selectedAnswers[question.id] || "сонгоно уу"}
@@ -184,7 +168,7 @@ export const FunctionalAuditTab: React.FC = () => {
                     <option value="Хэсэгчлэн">Хэсэгчлэн</option>
                   </select>
                 </td>
-                <td className="py-4 px-3 text-gray-700">
+                <td className="py-4 px-2 text-[#3F3F3F] align-top">
                   <input
                     className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
                     value={evidence[question.id] || ""}
@@ -193,7 +177,7 @@ export const FunctionalAuditTab: React.FC = () => {
                     }
                   />
                 </td>
-                <td className="py-4 px-3 text-gray-700">
+                <td className="py-4 px-2 text-[#3F3F3F] align-top">
                   <input
                     className="w-full px-2 py-1 border border-gray-200 rounded text-sm"
                     value={recommendation[question.id] || ""}

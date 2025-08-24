@@ -20,12 +20,10 @@ export const ISOStandardView: React.FC = () => {
 
   return (
     <div className="flex h-full">
-
-
       {/* Main content */}
       <div className="flex-1 p-6">
         {/* Tab Navigation */}
-        <div className="flex space-x-1 bg-gray-50 p-1 rounded-lg mb-6">
+        <div className="flex space-x-1  p-1 rounded-lg mb-6">
           {tabs.map((tab) => (
             <button
               key={tab.id}

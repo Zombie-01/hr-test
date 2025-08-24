@@ -14,8 +14,8 @@ export const GapAnalysisView: React.FC = () => {
 
   const tabComponents: Record<string, React.FC> = {
     "gap-analysis": GapAnalysisTab,
-    "report": GapReportTab,
-    "recommendations": GapRecommendationsTab,
+    report: GapReportTab,
+    recommendations: GapRecommendationsTab,
   };
 
   const ActiveTabComponent = tabComponents[activeTab] || (() => null);
@@ -23,9 +23,9 @@ export const GapAnalysisView: React.FC = () => {
   return (
     <div className="flex h-full">
       {/* Main content */}
-      <div className="flex-1 p-6 bg-white">
+      <div className="flex-1 p-6 ">
         {/* Tab Navigation */}
-        <div className="flex space-x-1 bg-gray-50 p-1 rounded-lg mb-6">
+        <div className="flex space-x-1 p-1 rounded-lg mb-6">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -44,4 +44,3 @@ export const GapAnalysisView: React.FC = () => {
     </div>
   );
 };
-     

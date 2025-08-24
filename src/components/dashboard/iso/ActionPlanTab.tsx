@@ -1,5 +1,6 @@
 import { Download } from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
+import { Dropdown } from "../../ui/dropdown";
 
 const sidebarData = [
   { id: "30401", label: "30401" },
@@ -168,9 +169,7 @@ export const ActionPlanTab: React.FC = () => {
     );
   };
 
-  const selectedLabel =
-    sidebarData.find((item) => item.id === selectedSidebar)?.label ||
-    sidebarData[0].label;
+
 
   return (
     <div className="flex flex-col py-2 px-2">
@@ -214,84 +213,29 @@ export const ActionPlanTab: React.FC = () => {
       </div>
 
       {/* Custom Dropdown */}
-      <div className="flex items-center mb-4">
-        <div className="relative w-32 mr-4" ref={dropdownRef}>
-          <button
-            className="flex items-center w-full px-2 py-1 bg-transparent text-gray-900 font-semibold text-lg focus:outline-none"
-            onClick={() => setOpen((v) => !v)}>
-            <span className="mr-2 text-xl">+</span>
-            <span className="mr-2">
-              <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
-                <rect x="2" y="6" width="20" height="2" rx="1" fill="#222F3E" />
-                <rect
-                  x="2"
-                  y="11"
-                  width="20"
-                  height="2"
-                  rx="1"
-                  fill="#222F3E"
-                />
-                <rect
-                  x="2"
-                  y="16"
-                  width="20"
-                  height="2"
-                  rx="1"
-                  fill="#222F3E"
-                />
-              </svg>
-            </span>
-            <span className="font-bold">{selectedLabel}</span>
-            <svg
-              className="ml-2 w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={open ? "M19 9l-7 7-7-7" : "M19 9l-7 7-7-7"}
-              />
-            </svg>
-          </button>
-          {open && (
-            <div className="absolute left-0 mt-2 w-full bg-white border border-gray-200 rounded-md shadow-lg z-10">
-              {sidebarData.map((item) => (
-                <div
-                  key={item.id}
-                  className={`px-4 py-2 cursor-pointer text-gray-900 ${
-                    selectedSidebar === item.id
-                      ? "bg-blue-100 font-semibold rounded"
-                      : "hover:bg-gray-100"
-                  }`}
-                  onClick={() => {
-                    setSelectedSidebar(item.id);
-                    setOpen(false);
-                  }}>
-                  {item.label}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-        <span className="text-lg font-semibold text-gray-900">30401</span>
-      </div>
+      <Dropdown
+        items={sidebarData}
+        selectedId={selectedSidebar}
+        onSelect={(id) => setSelectedSidebar(id)}
+        placeholder="Choose section"
+      />
 
       {/* Editable Table */}
       <div className="overflow-x-auto bg-white rounded-lg border border-gray-200">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-gray-200 bg-gray-50">
-              <th className="py-2 px-2 font-semibold text-gray-900 w-8">№</th>
+        <table className="w-full border-separate" style={{ borderSpacing: 0 }}>
+          <thead className="bg-[#E4E9F2] rounded-t-[17px] h-[46px]">
+            <tr>
+              <th className="text-left py-4 px-2 font-semibold text-[#3F3F3F] w-8">
+                №
+              </th>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`py-2 px-2 font-semibold text-gray-900 ${col.width}`}>
+                  className={`text-left py-4 px-2 font-semibold text-[#3F3F3F] ${col.width}`}>
                   {col.label}
                 </th>
               ))}
-              <th className="py-2 px-2 w-16"></th>
+              <th className="py-4 px-2 w-16"></th>
             </tr>
           </thead>
           <tbody>
@@ -299,19 +243,19 @@ export const ActionPlanTab: React.FC = () => {
               <tr
                 key={idx}
                 className={
-                  (idx % 2 === 0 ? "bg-gray-50" : "bg-white") +
+                  (idx % 2 === 0 ? "bg-white" : "bg-[#F8F8F8]") +
                   (selectedRow === idx ? " ring-2 ring-blue-400" : "")
                 }
                 onClick={() => setSelectedRow(idx)}
                 style={{ cursor: "pointer" }}>
-                <td className="py-1 px-2 text-center text-gray-700">
+                <td className="py-4 px-2 text-center text-[#3F3F3F] font-arial text-[15px] leading-[17px] font-medium align-top">
                   {idx + 1}
                 </td>
                 {columns.map((col) => (
-                  <td key={col.key} className="py-1 px-2">
+                  <td key={col.key} className="py-4 px-2 align-top">
                     <input
                       className={
-                        "w-full bg-transparent border-none outline-none text-gray-900" +
+                        "w-full bg-transparent border-none outline-none text-[#3F3F3F] font-arial text-[15px] leading-[17px]" +
                         (selectedRow === idx
                           ? " bg-white"
                           : " pointer-events-none text-gray-400")
@@ -327,7 +271,7 @@ export const ActionPlanTab: React.FC = () => {
                     />
                   </td>
                 ))}
-                <td className="py-1 px-2 flex gap-1">
+                <td className="py-4 px-2 flex gap-1 align-top">
                   <button
                     className="p-1 rounded bg-blue-500 hover:bg-blue-600 text-white"
                     title="Add row"
