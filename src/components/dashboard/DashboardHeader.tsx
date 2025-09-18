@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Bell, ChevronDown, ArrowLeft, X, Camera } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
+import Logo from "../logo";
 
 interface DashboardHeaderProps {
   onBack?: () => void;
@@ -38,10 +39,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ onBack }) => {
             )}
             {/* Logo */}
             <div className="flex items-center">
-              <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg mr-3">
-                <div className="w-5 h-5 bg-white rounded transform rotate-45"></div>
-              </div>
-              <span className="text-xl font-bold text-gray-900">DGTM</span>
+              <Logo size={40} />
             </div>
           </div>
 

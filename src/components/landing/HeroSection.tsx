@@ -7,7 +7,7 @@ export const HeroSection: React.FC = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
         {/* Title + Subtitle */}
         <div className="text-center text-white mb-12">
-          <h1 className="text-4xl md:text-6xl font-serif font-bold mb-4">
+          <h1 className="text-4xl md:text-6xl font-serif font-thin mb-4">
             Дижитал Хүний Нөөц
           </h1>
           <p className="text-lg md:text-xl text-white/80">
@@ -20,7 +20,7 @@ export const HeroSection: React.FC = () => {
           <img
             src={hero}
             alt="Human Resource Professional"
-            className="relative z-10 w-[380px] md:w-[420px] object-contain"
+            className="relative z-10 w-[380px] md:w-[420px] -mb-20 object-contain"
           />
 
           {/* Action Plan */}
@@ -68,14 +68,14 @@ export const HeroSection: React.FC = () => {
       </div>
       <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
         <svg
-          className="relative block w-full h-16 md:h-32 lg:h-40"
+          className="relative block w-full h-24 md:h-32 overflow-hidden z-40 lg:h-40"
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1440 320"
+          viewBox="0 0 1440 180"
           preserveAspectRatio="none">
           <path
-            fill="#ffffff"
+            fill="#f7fbfd"
             fillOpacity="1"
-            d="M0,160 C480,320 960,0 1440,160 L1440,320 L0,320 Z"
+            d="M0,80 Q720,200 1440,80 L1440,180 L0,180 Z"
           />
         </svg>
       </div>

@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
 import { useAuth } from '../../hooks/useAuth';
+import Logo from '../logo';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -46,12 +47,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose}>
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center mb-6">
-          <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-lg mr-3">
-            <div className="w-6 h-6 bg-white rounded transform rotate-45"></div>
-          </div>
-          <span className="text-2xl font-bold text-gray-900">DGTM</span>
+      <div className='flex justify-center items-center mb-6 '>
+        <div className=" p-2 flex justify-center  items-center bg-[#0077E6] rounded-2xl">
+          <Logo/>
         </div>
       </div>
 
