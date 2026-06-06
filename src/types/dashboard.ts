@@ -2,8 +2,8 @@ export interface Task {
   id: string;
   title: string;
   description: string;
-  status: 'pending' | 'in_progress' | 'completed';
-  priority: 'low' | 'medium' | 'high';
+  status: "pending" | "in_progress" | "completed";
+  priority: "low" | "medium" | "high";
   assignee: string;
   dueDate: string;
   createdAt: string;
@@ -12,11 +12,32 @@ export interface Task {
 
 export interface ISOStandard {
   id: string;
-  number: string;
+  uuid: string;
+  code: string;
+  classification_code: string;
   title: string;
   description: string;
-  requirements: string[];
-  status: 'active' | 'draft' | 'archived';
+  version: string;
+  publishedDate: string;
+  createdAt: string;
+}
+
+export interface ISOStandardCreatePayload {
+  code: string;
+  classification_code: string;
+  title: string;
+  description?: string;
+  version?: string;
+  publishedDate?: string;
+}
+
+export interface ISOStandardUpdatePayload {
+  code?: string;
+  classification_code?: string;
+  title?: string;
+  description?: string;
+  version?: string;
+  publishedDate?: string;
 }
 
 export interface ActionPlan {

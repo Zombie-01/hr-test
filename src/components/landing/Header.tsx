@@ -34,25 +34,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLogin }) => {
           <nav className={`hidden md:flex items-center space-x-8 ${scrolled ? 'text-gray-900' : 'text-white'}`}>
             <a
               href="#"
-              className={`${scrolled ? 'text-gray-900 hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
+              className={`${scrolled ? 'text-white hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
             >
               GTM
             </a>
             <a
               href="#"
-              className={`${scrolled ? 'text-gray-900 hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
+              className={`${scrolled ? 'text-white hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
             >
               Нүүр
             </a>
             <a
               href="#"
-              className={`${scrolled ? 'text-gray-900 hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
+              className={`${scrolled ? 'text-white hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
             >
               Холбоо барих
             </a>
             <a
               href="#"
-              className={`${scrolled ? 'text-gray-900 hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
+              className={`${scrolled ? 'text-white hover:font-bold' : 'text-white hover:text-blue-200'} transition-colors`}
             >
               Хүсэлт илгээх
             </a>

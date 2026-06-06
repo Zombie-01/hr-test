@@ -85,7 +85,7 @@ export const ServicesSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-20">
           <h2 className="text-3xl lg:text-4xl font-bold mb-3 sm:mb-6 ">
-            <span className="text-[#00c6fb]">Бүгдийг Нэг дор</span>
+            <span className="text-[#00c6fb]"><span className='font-bold text-[#0F85EF]'>Бүгдийг</span> Нэг дор</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed text-center">
             DGTM нь зөвхөн програм хангамж биш, харин байгууллагын соёл, бодлого, <br/>

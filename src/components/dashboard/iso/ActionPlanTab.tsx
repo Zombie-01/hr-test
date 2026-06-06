@@ -22,16 +22,7 @@ const dataMap: Record<string, Array<any>> = {
       actions: "",
       result: "",
     },
-    ...Array.from({ length: 14 }).map(() => ({
-      section: "",
-      sub: "",
-      group: "",
-      description: "",
-      requirement: "",
-      recommendation: "",
-      actions: "",
-      result: "",
-    })),
+
   ],
   "30405": Array.from({ length: 15 }).map(() => ({
     section: "",

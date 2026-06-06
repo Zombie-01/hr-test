@@ -70,8 +70,9 @@ export const ISOStandardTab: React.FC = () => {
     <div className="flex flex-col items-center py-10 bg-[#F8F8F8] min-h-screen">
       {/* Dropdown */}
       <div className="relative w-32 mb-8 mt-6 ml-8" ref={dropdownRef}>
-        <button
-          className="flex items-center w-full px-2 py-1 bg-transparent text-gray-900 font-semibold text-lg focus:outline-none"
+     <div className="w-full flex flex-start">
+         <button
+          className="flex items-center  px-2 py-1 bg-transparent text-gray-900 font-semibold text-lg focus:outline-none"
           onClick={() => setOpen((v) => !v)}>
           <span className="mr-2 text-xl">+</span>
           <span className="mr-2">
@@ -95,6 +96,7 @@ export const ISOStandardTab: React.FC = () => {
             />
           </svg>
         </button>
+     </div>
         {open && (
           <div className="absolute left-0 mt-2 w-full bg-white border border-gray-200 rounded-md shadow-lg z-10">
             {sidebarData.map((item) => (
